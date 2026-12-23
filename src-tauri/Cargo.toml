@@ -1,0 +1,36 @@
+[workspace]
+members = ["core"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+# The user-facing name lives in tauri.conf.json, so this crate name is generic.
+[package]
+name = "desktop-share"
+version.workspace = true
+edition.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+share-core = { path = "core" }
+# linux-ksni only affects Linux, where the default tray backend panics if a system library is missing.
+tauri = { version = "2.13", features = ["tray-icon", "linux-ksni"] }
+tauri-plugin-dialog = "2.9"
+tauri-plugin-single-instance = "2.5"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["sync", "time"] }
+qrcode = { version = "0.15", default-features = false, features = ["svg"] }
+
+# Little debug info: much faster to compile and link.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+strip = true
+lto = "thin"

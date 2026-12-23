@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{{APP_NAME}}</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>{{APP_NAME}}</h1>
+      <p id="problem" class="problem" role="alert" hidden></p>
+      <noscript><p class="problem">Turn on JavaScript for this page to share files.</p></noscript>
+
+      <section>
+        <h2>From the laptop</h2>
+        <p id="summary" class="note" role="status">Loading files…</p>
+        <ul id="files"></ul>
+        <p id="download-note" class="note small" hidden>
+          Your browser may warn that a download isn't secure. That's because this page uses plain HTTP; choose Keep to continue.
+        </p>
+      </section>
+
+      <section>
+        <h2>To the laptop</h2>
+        <p id="upload-note" class="note"></p>
+        <input id="picker" type="file" multiple hidden />
+        <button id="pick" class="action" type="button" hidden>Choose files to send</button>
+        <ul id="uploads"></ul>
+      </section>
+
+      <footer>Files travel unencrypted over this network. Use it only on Wi-Fi you trust.</footer>
+    </main>
+  </body>
+</html>

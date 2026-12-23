@@ -1,0 +1,19 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Everything the window may do: receive events and call the app's own commands.",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-get-state",
+    "allow-list-adapters",
+    "allow-pick-files",
+    "allow-remove-file",
+    "allow-clear-files",
+    "allow-pick-save-folder",
+    "allow-clear-save-folder",
+    "allow-start-sharing",
+    "allow-stop-sharing"
+  ]
+}
