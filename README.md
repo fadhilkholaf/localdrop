@@ -11,8 +11,8 @@ Needs Bun, Rust, Microsoft C++ Build Tools and WebView2.
 | `bun install` | Install dependencies |
 | `bun run app` | Run the app in development |
 | `bun run test` | Run the Rust tests |
-| `bun run tauri build` | Build the app and its Windows installer |
-| `bun run tauri build --no-bundle` | Build only `src-tauri/target/release/LocalDrop.exe` |
+| `bun run release` | Build the app and its Windows installer |
+| `bun run release --no-bundle` | Build only `src-tauri/target/release/LocalDrop.exe` |
 
 Quit the app, including from the tray, before running it in development or building it. Only one
 copy runs at a time, so a second one just brings up the first and exits.
@@ -32,8 +32,9 @@ uploads are off until you choose another, or it is back and you switch to the ap
 
 ## Installer
 
-`bun run tauri build` writes `src-tauri/target/release/bundle/nsis/LocalDrop_<version>_x64-setup.exe`.
-The version comes from `package.json`. The first build downloads NSIS, so it needs internet.
+`bun run release` writes `src-tauri/target/release/bundle/nsis/LocalDrop_<version>_x64-setup.exe`.
+The version comes from `package.json`. The first build downloads NSIS, so it needs internet. Use this
+command rather than `tauri build`, which leaves your folder names, and so your user name, in the app.
 
 - It installs for the current user and needs no administrator rights.
 - It isn't signed, so Windows may show "Windows protected your PC" for a downloaded copy. Choose More
@@ -58,6 +59,7 @@ upgrading the old one, and a new `identifier` starts with empty settings.
 - `src-tauri/src/`: Tauri commands, tray and state
 - `src-tauri/core/`: server, transfers, settings, file names and adapters, with no Tauri dependency
 - `src-tauri/core/phone/`: the phone page, compiled into the app
+- `scripts/`: release build and third-party notices
 
 ## Security notes
 
@@ -69,4 +71,6 @@ upgrading the old one, and a new `identifier` starts with empty settings.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The libraries in the app have their own licenses, listed in
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). Every build updates that file, and the installer
+puts both next to the app.

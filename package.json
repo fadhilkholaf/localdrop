@@ -1,7 +1,7 @@
 {
   "name": "desktop-share",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -9,6 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "tauri": "tauri",
     "app": "tauri dev",
+    "release": "bun scripts/release.ts",
+    "notices": "bun scripts/notices.ts",
     "test": "cargo test --manifest-path src-tauri/Cargo.toml -p share-core"
   },
   "dependencies": {
