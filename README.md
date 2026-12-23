@@ -66,3 +66,7 @@ upgrading the old one, and a new `identifier` starts with empty settings.
 - Uploads are refused until you choose a save folder. They are written to a `.upload-….part` file
   there and renamed when complete. Existing files are never overwritten.
 - The phone sees random file IDs, names and sizes, never laptop paths.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
